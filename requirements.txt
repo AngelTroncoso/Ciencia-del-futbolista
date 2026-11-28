@@ -1,3 +1,8 @@
 streamlit>=1.57
 pandas
 altair
+mplsoccer
+streamlit-folium
+streamlit-echarts
+matplotlib
+folium

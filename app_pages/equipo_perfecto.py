@@ -1,5 +1,6 @@
 import pandas as pd
 import streamlit as st
+from streamlit_echarts import st_echarts
 
 from utils.data import load_players
 from utils.engine import FORMATIONS, attribute_bars, pitch_chart, select_team
@@ -79,6 +80,29 @@ with right:
     })
     st.bar_chart(comparison, x="atributo", y=["Equipo", "Ponderacion elegida"], horizontal=True)
     st.caption("Compara el perfil medio del once con la importancia que diste a cada atributo.")
+
+    radar_option = {
+        "backgroundColor": "transparent",
+        "radar": {
+            "indicator": [{"name": n, "max": 100} for n in
+                          ["Velocidad", "Resistencia", "Fuerza", "Agilidad", "Tecnica"]],
+            "splitArea": {"show": False},
+            "axisName": {"color": "#8b93a7"},
+            "splitLine": {"lineStyle": {"color": "#3c4457"}},
+        },
+        "series": [{
+            "type": "radar",
+            "data": [{
+                "value": [avg["velocidad"], avg["resistencia"], avg["fuerza"], avg["agilidad"], avg["tecnica"]],
+                "name": "Perfil del once",
+            }],
+            "areaStyle": {"opacity": 0.35},
+            "lineStyle": {"color": "#00a652"},
+            "itemStyle": {"color": "#00a652"},
+            "animationDuration": 1500,
+        }],
+    }
+    st_echarts(radar_option, height="320px", key="team_radar")
 
 st.subheader("El once ideal, jugador por jugador")
 show_cols = ["nombre", "pais", "era", "demarcacion", "altura_cm", "velocidad", "resistencia",

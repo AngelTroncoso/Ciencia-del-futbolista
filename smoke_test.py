@@ -12,8 +12,10 @@ for name, path in [
     ("equipo_perfecto", PROJECT + r"\app_pages\equipo_perfecto.py"),
     ("ciencia", PROJECT + r"\app_pages\ciencia.py"),
     ("jugadores", PROJECT + r"\app_pages\jugadores.py"),
+    ("duelo", PROJECT + r"\app_pages\duelo.py"),
+    ("datos_reales", PROJECT + r"\app_pages\datos_reales.py"),
 ]:
-    at = AppTest.from_file(path, default_timeout=30)
+    at = AppTest.from_file(path, default_timeout=240 if name == "datos_reales" else 60)
     at.run()
     exc = at.exception
     if exc:

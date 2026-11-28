@@ -1,0 +1,20 @@
+# Coordenadas aproximadas por pais de origen para el mapa folium.
+COUNTRY_COORDS = {
+    "Alemania": (52.52, 13.40),
+    "Argentina": (-34.60, -58.38),
+    "Belgica": (50.85, 4.35),
+    "Brasil": (-22.91, -43.17),
+    "Croacia": (45.81, 15.98),
+    "Dinamarca": (55.68, 12.57),
+    "Espana": (40.42, -3.70),
+    "Francia": (48.86, 2.35),
+    "Gales": (51.48, -3.18),
+    "Hungria": (47.50, 19.04),
+    "Inglaterra": (51.51, -0.13),
+    "Irlanda del Norte": (54.60, -5.93),
+    "Italia": (41.90, 12.50),
+    "Paises Bajos": (52.37, 4.90),
+    "Polonia": (52.23, 21.01),
+    "Portugal": (38.72, -9.14),
+    "URSS": (55.75, 37.62),
+}

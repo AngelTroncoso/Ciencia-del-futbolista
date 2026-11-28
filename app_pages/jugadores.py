@@ -1,7 +1,10 @@
+import folium
 import streamlit as st
+from streamlit_folium import st_folium
 
 from utils.data import load_players
 from utils.engine import ATTRS, attribute_bars, physical_score
+from utils.geo import COUNTRY_COORDS
 
 st.title("Base de jugadores legendarios")
 st.markdown(
@@ -67,3 +70,24 @@ with c1:
         st.write(f"Condicion fisica global: {physical_score(row)}")
 with c2:
     st.altair_chart(attribute_bars(row))
+
+st.subheader("Mapa de origenes")
+st.caption("Cada marcador agrupa a los jugadores legendarios de un pais; el tamano crece con la cantidad.")
+map_df = df[df["pais"].isin(COUNTRY_COORDS)]
+world_map = folium.Map(location=[45, 8], zoom_start=3, tiles="OpenStreetMap")
+for pais, (lat, lon) in COUNTRY_COORDS.items():
+    group = df[df["pais"] == pais]
+    if group.empty:
+        continue
+    names_in_country = "<br>".join(group["nombre"].tolist())
+    folium.CircleMarker(
+        [lat, lon],
+        radius=6 + 2 * len(group),
+        color="#00a652",
+        fill=True,
+        fill_color="#00a652",
+        fill_opacity=0.85,
+        tooltip=f"{pais} ({len(group)})",
+        popup=f"<b>{pais}</b><br>{names_in_country}",
+    ).add_to(world_map)
+st_folium(world_map, height=480, use_container_width=True)
