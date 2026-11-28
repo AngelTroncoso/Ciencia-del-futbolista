@@ -41,5 +41,13 @@ for form, slots in FORMATIONS.items():
     if dupes:
         failures.append((form, f"{dupes} jugadores repetidos"))
         print(f"FAIL seleccion {form}: jugadores repetidos")
+    coord_dupes = team[["x", "y"]].duplicated().sum()
+    if coord_dupes:
+        failures.append((form, f"{coord_dupes} coordenadas solapadas"))
+        print(f"FAIL seleccion {form}: {coord_dupes} coordenadas solapadas")
+    else:
+        print(f"OK   coordenadas unicas {form}: " + ", ".join(
+            f"{r['nombre']}({r['x']:.0f},{r['y']:.0f})" for _, r in team.iterrows()
+        ))
 
 print("\nRESULTADO:", "TODO OK" if not failures else f"{len(failures)} fallos")

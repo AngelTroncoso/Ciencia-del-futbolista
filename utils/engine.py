@@ -1,6 +1,8 @@
 import altair as alt
 import pandas as pd
 
+from collections import Counter
+
 ATTRS = ["velocidad", "resistencia", "fuerza", "agilidad", "tecnica"]
 
 POSITION_LABELS = {
@@ -13,12 +15,15 @@ POSITION_LABELS = {
 IDEAL_HEIGHT = {"GK": 192, "CB": 187, "LB": 178, "RB": 178, "DM": 183,
                 "CM": 177, "AM": 178, "LW": 178, "RW": 178, "ST": 186}
 
-# Coordenadas (x 0-68, y 0-105) para el campo vertical.
+# Coordenadas base (x 0-68, y 0-105) para el campo vertical.
+# Las demarcaciones repetidas se reparten en horizontal segun SLOT_SPREAD.
 SLOT_XY = {
-    "GK": (34, 6), "LB": (12, 24), "CB": (26, 18), "RB": (56, 24),
-    "DM": (34, 42), "CM": (20, 52), "AM": (34, 64),
-    "LW": (13, 74), "RW": (55, 74), "ST": (34, 88),
+    "GK": (34, 6), "LB": (12, 24), "CB": (34, 18), "RB": (56, 24),
+    "DM": (34, 42), "CM": (34, 54), "AM": (34, 66),
+    "LW": (13, 76), "RW": (55, 76), "ST": (34, 90),
 }
+
+SLOT_SPREAD = {"CB": 16, "DM": 12, "CM": 18, "ST": 12}
 
 FORMATIONS = {
     "4-3-3": ["GK", "LB", "CB", "CB", "RB", "CM", "CM", "CM", "LW", "ST", "RW"],
@@ -57,6 +62,8 @@ def slot_score(row: dict, slot: str, weights: dict[str, float]) -> float:
 def select_team(df: pd.DataFrame, formation: str, weights: dict[str, float]) -> pd.DataFrame:
     """Seleccion greedy del mejor once disponible para la formacion dada."""
     slots = FORMATIONS[formation]
+    slot_totals = Counter(slots)
+    seen: Counter = Counter()
     chosen_idx: set[int] = set()
     rows = []
     for slot in slots:
@@ -69,6 +76,10 @@ def select_team(df: pd.DataFrame, formation: str, weights: dict[str, float]) -> 
         chosen_idx.add(best)
         player = df.loc[best]
         x, y = SLOT_XY[slot]
+        if slot_totals[slot] > 1:
+            offset = seen[slot] - (slot_totals[slot] - 1) / 2
+            x = min(62.0, max(6.0, x + offset * SLOT_SPREAD.get(slot, 10)))
+        seen[slot] += 1
         rows.append({
             "slot": slot, "demarcacion": POSITION_LABELS[slot],
             "nombre": player["nombre"], "pais": player["pais"],
