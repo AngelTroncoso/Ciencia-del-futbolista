@@ -52,8 +52,6 @@ def assign_zones(players: list[dict]) -> dict[str, dict]:
         wide_score = p["velocidad"] + p["agilidad"] + p["reaccion"]
         scored.append((p, near_post_score, penalty_spot_score, far_post_score, wide_score))
 
-    # Sort and assign by best fit
-    zones = list(ZONE_XG.keys())
     used = set()
 
     # Penalty spot — highest penalty_spot_score
@@ -100,13 +98,35 @@ def assign_zones(players: list[dict]) -> dict[str, dict]:
     return zone_assignments
 
 
+def get_best_zone(piece_type: str, kick_pos: tuple) -> str:
+    """Return the most dangerous zone given piece type and kick position.
+
+    For a corner (kick from the flank, x near 0 or 68) or a wide free kick
+    (kick_pos x < 20 or x > 48), the near-post or far-post zones are dominant.
+    For central free kicks the penalty-spot and centre zones lead.
+    """
+    if piece_type == "Penalti":
+        return "Punto penal"
+
+    kx = kick_pos[0]
+    # Wide delivery — corner from the left flag or wide free kick
+    if kx <= 20:
+        return "Poste lejano"      # delivery from left → far-post run dominant
+    if kx >= 48:
+        return "Poste cercano"     # delivery from right → near-post dominant
+    # Central or semi-central free kick
+    if piece_type == "Falta":
+        return "Centro alto"
+    return "Punto penal"
+
+
 def find_best_penalty_taker(players: list[dict]) -> dict:
     outfield = [p for p in players if p["posicion"] != "Portero"]
     return max(outfield, key=lambda p: p["velocidad"] + p["coordinacion"] + p["reaccion"])
 
 
 def draw_half_pitch(zone_assignments: dict, kick_pos: tuple,
-                    piece_type: str, team: str) -> plt.Figure:
+                    piece_type: str, team: str, best_zone: str) -> plt.Figure:
     """Draw a half-pitch with zones and player assignments."""
     plt.style.use("dark_background")
     fig, ax = plt.subplots(figsize=(9, 7))
@@ -146,8 +166,6 @@ def draw_half_pitch(zone_assignments: dict, kick_pos: tuple,
         "Lateral cercano": "#f0c040",
         "Lateral lejano": "#f0c040",
     }
-
-    best_zone = max(ZONE_XG, key=ZONE_XG.get)
 
     for zone_name, (zx, zy, _) in zip(ZONE_XG.keys(), BOX_ZONES):
         color = zone_colors.get(zone_name, "#cccccc")
@@ -278,13 +296,13 @@ else:
     st.markdown("---")
     kick_pos = CORNER_POS if piece_type == "Córner" else FREE_KICK_POS
     zone_assignments = assign_zones(players)
+    best_zone = get_best_zone(piece_type, kick_pos)
 
     st.subheader(f"⚽ Diagrama de {piece_type} — {team}")
-    fig_pitch = draw_half_pitch(zone_assignments, kick_pos, piece_type, team)
+    fig_pitch = draw_half_pitch(zone_assignments, kick_pos, piece_type, team, best_zone)
     st.pyplot(fig_pitch, use_container_width=True)
     plt.close(fig_pitch)
 
-    best_zone = max(ZONE_XG, key=ZONE_XG.get)
     st.warning(
         f"⚠️ **Zona de mayor peligro:** {best_zone} "
         f"(xG estimado: {ZONE_XG[best_zone]:.0%}). "

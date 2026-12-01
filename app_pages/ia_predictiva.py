@@ -118,7 +118,7 @@ def infer_formation(players: list[dict]) -> str:
     d, m, f = line_counts["Defensa"], line_counts["Mediocampista"], line_counts["Delantero"]
     # Match to common formation by ratio
     if d >= 5:
-        return "5-3-2" if f <= 2 else "5-4-1"
+        return "5-3-2"
     if f >= 3 and m <= 3:
         return "3-4-3" if d <= 3 else "4-3-3"
     if m >= 5:

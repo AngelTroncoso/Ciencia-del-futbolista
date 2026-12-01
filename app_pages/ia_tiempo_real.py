@@ -118,17 +118,18 @@ def compute_fatigue(starters: list[dict], minute: int) -> list[float]:
         resist_factor = 1.0 - (p["resistencia"] - 50) / 200.0  # range ~0.75–1.25
         k = base_rate * resist_factor / 90.0  # normalised to 90 minutes
 
-        # Critical period: extra asymptotic push (temporary acceleration)
+        # Critical period: accelerate k during high-intensity windows so fatigue
+        # rises faster but stays bounded by the asymptotic ceiling (no linear blowup).
         if 30 <= minute <= 45:
-            period_boost = 0.08
+            k_mult = 1.25
         elif 75 <= minute <= 90:
-            period_boost = 0.12
+            k_mult = 1.40
         else:
-            period_boost = 0.0
+            k_mult = 1.0
 
         # Asymptotic ceiling for the position (extremos never fully flat before 90)
         ceiling = 100.0
-        fatigue = ceiling * (1.0 - math.exp(-k * minute)) + period_boost * minute
+        fatigue = ceiling * (1.0 - math.exp(-k * k_mult * minute))
         fatigues.append(min(fatigue, 100.0))
     return fatigues
 
