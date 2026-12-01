@@ -1,4 +1,4 @@
-streamlit>=1.57
+streamlit>=1.37
 pandas
 altair
 mplsoccer
@@ -6,3 +6,6 @@ streamlit-folium
 streamlit-echarts
 matplotlib
 folium
+plotly
+fpdf2
+kaleido

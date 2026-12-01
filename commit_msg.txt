@@ -1,0 +1,22 @@
+feat: full modernization of Ciencia del Futbolista Pro
+
+Changes:
+- .streamlit/config.toml: updated primaryColor to #00a652 (green brand)
+- requirements.txt: added plotly, fpdf2, kaleido
+- utils/styles.py: new inject_css() with dark theme, card, KPI, button styles
+- utils/i18n.py: T(key) translation helper for Espanol/English
+- utils/engine.py: added IDEAL_PROFILE dict for all 10 positions
+- utils/pdf_export.py: generate_player_pdf() and generate_team_pdf() using fpdf2
+- app.py: updated page_title, added Dashboard/Mi Equipo/Plan de Mejora pages, inject_css
+- app_pages/dashboard.py: hero header, 4 KPI cards, violin distribution, ranking bar, Jugador del Dia radar, language selector
+- app_pages/duelo.py: added optional third player (gold #f0c040), updated radar/table/score summary
+- app_pages/mi_equipo.py: CSV template download, upload, gap analysis, team radar, PDF export
+- app_pages/plan_mejora.py: exercise bank, legendary + my-team tabs, deficit table, radar
+- app_pages/ciencia.py: added tactical heatmaps by position (Plotly imshow) and compare-positions section with radar + key metrics
+
+Verification results:
+1. deps ok (streamlit, plotly, fpdf2 all import)
+2. 54 players loaded from utils.data
+3. IDEAL_PROFILE GK = velocidad:55, resistencia:60, fuerza:75, agilidad:88, tecnica:75
+4. utils.pdf_export.generate_player_pdf imports correctly
+5. T('dashboard_title') returns Ciencia del Futbolista Pro

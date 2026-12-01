@@ -128,6 +128,20 @@ def pitch_chart(team: pd.DataFrame) -> alt.Chart:
     ).configure_view(stroke=None)
 
 
+IDEAL_PROFILE = {
+    "GK": {"velocidad": 55, "resistencia": 60, "fuerza": 75, "agilidad": 88, "tecnica": 75},
+    "CB": {"velocidad": 70, "resistencia": 78, "fuerza": 82, "agilidad": 78, "tecnica": 80},
+    "LB": {"velocidad": 82, "resistencia": 86, "fuerza": 70, "agilidad": 82, "tecnica": 80},
+    "RB": {"velocidad": 82, "resistencia": 86, "fuerza": 70, "agilidad": 82, "tecnica": 80},
+    "DM": {"velocidad": 72, "resistencia": 88, "fuerza": 78, "agilidad": 76, "tecnica": 82},
+    "CM": {"velocidad": 72, "resistencia": 88, "fuerza": 72, "agilidad": 82, "tecnica": 90},
+    "AM": {"velocidad": 72, "resistencia": 80, "fuerza": 68, "agilidad": 88, "tecnica": 94},
+    "LW": {"velocidad": 88, "resistencia": 78, "fuerza": 68, "agilidad": 86, "tecnica": 88},
+    "RW": {"velocidad": 88, "resistencia": 78, "fuerza": 68, "agilidad": 86, "tecnica": 88},
+    "ST": {"velocidad": 86, "resistencia": 78, "fuerza": 80, "agilidad": 84, "tecnica": 90},
+}
+
+
 def attribute_bars(player: pd.Series) -> alt.Chart:
     """Barras horizontales con los atributos de un jugador."""
     data = pd.DataFrame({
