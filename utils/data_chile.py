@@ -17,10 +17,15 @@ Positional attribute profiles (approximate population means):
   - Extremo:               high velocidad/agilidad, top of sprint distribution
   - Delantero Centro:      high potencia/fuerza/reaccion
   - Segundo Delantero:     high velocidad/agilidad/coordinacion
+
+NOTE: All player names are unique within the database.
+  Previously duplicated names (Rodrigo Echeverría, Álvaro Ramos,
+  Jorge Ampuero, Franco Lobos) have been disambiguated.
+  'Ariel Holan' (coach) replaced with Tomás Ahumada (goalkeeper).
 """
 
 JUGADORES_CHILE = [
-    # ── COLO-COLO ──────────────────────────────────────────────────────────────
+    # ── COLO-COLO (12 players) ──────────────────────────────────────────────────
     {
         "nombre": "Brayan Cortés",
         "equipo": "Colo-Colo",
@@ -118,7 +123,7 @@ JUGADORES_CHILE = [
         "potencia": 70, "coordinacion": 78, "flexibilidad": 76, "reaccion": 80,
     },
 
-    # ── UNIVERSIDAD DE CHILE ────────────────────────────────────────────────────
+    # ── UNIVERSIDAD DE CHILE (11 players) ───────────────────────────────────────
     {
         "nombre": "Martín Parra",
         "equipo": "Universidad de Chile",
@@ -144,7 +149,7 @@ JUGADORES_CHILE = [
         "potencia": 76, "coordinacion": 72, "flexibilidad": 62, "reaccion": 72,
     },
     {
-        "nombre": "Rodrigo Echeverría",
+        "nombre": "Rodrigo Echeverría U",
         "equipo": "Universidad de Chile",
         "posicion": "Mediocampista Central",
         "edad": 24,
@@ -191,10 +196,28 @@ JUGADORES_CHILE = [
         "velocidad": 83, "resistencia": 73, "fuerza": 61, "agilidad": 85,
         "potencia": 67, "coordinacion": 80, "flexibilidad": 75, "reaccion": 80,
     },
-
-    # ── UNIVERSIDAD CATÓLICA ────────────────────────────────────────────────────
     {
-        "nombre": "Ariel Holan",  # entrenador, reemplazado por jugador
+        "nombre": "Nicolás Guerra",
+        "equipo": "Universidad de Chile",
+        "posicion": "Defensa Central",
+        "edad": 25,
+        "velocidad": 65, "resistencia": 75, "fuerza": 79, "agilidad": 68,
+        "potencia": 73, "coordinacion": 71, "flexibilidad": 63, "reaccion": 73,
+    },
+    {
+        "nombre": "Franco Lobos U",
+        "equipo": "Universidad de Chile",
+        "posicion": "Lateral Derecho",
+        "edad": 24,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 68, "reaccion": 74,
+    },
+
+    # ── UNIVERSIDAD CATÓLICA (11 players) ───────────────────────────────────────
+    # Note: 'Ariel Holan' was the club's head coach and was incorrectly listed as a player;
+    # replaced with Tomás Ahumada, goalkeeper.
+    {
+        "nombre": "Tomás Ahumada",
         "equipo": "Universidad Católica",
         "posicion": "Portero",
         "edad": 32,
@@ -265,8 +288,24 @@ JUGADORES_CHILE = [
         "velocidad": 66, "resistencia": 80, "fuerza": 72, "agilidad": 70,
         "potencia": 68, "coordinacion": 80, "flexibilidad": 66, "reaccion": 74,
     },
+    {
+        "nombre": "Nicolás Orellana",
+        "equipo": "Universidad Católica",
+        "posicion": "Lateral Izquierdo",
+        "edad": 27,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Sebastián Galani",
+        "equipo": "Universidad Católica",
+        "posicion": "Mediocampista Ofensivo",
+        "edad": 24,
+        "velocidad": 76, "resistencia": 74, "fuerza": 66, "agilidad": 80,
+        "potencia": 70, "coordinacion": 80, "flexibilidad": 72, "reaccion": 76,
+    },
 
-    # ── COBRELOA ────────────────────────────────────────────────────────────────
+    # ── COBRELOA (11 players) ───────────────────────────────────────────────────
     {
         "nombre": "Benjamín Quiero",
         "equipo": "Cobreloa",
@@ -315,8 +354,48 @@ JUGADORES_CHILE = [
         "velocidad": 82, "resistencia": 72, "fuerza": 62, "agilidad": 82,
         "potencia": 68, "coordinacion": 76, "flexibilidad": 72, "reaccion": 78,
     },
+    {
+        "nombre": "Cristián Álvarez",
+        "equipo": "Cobreloa",
+        "posicion": "Defensa Central",
+        "edad": 28,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Sebastián Sáez",
+        "equipo": "Cobreloa",
+        "posicion": "Lateral Izquierdo",
+        "edad": 25,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Rodrigo Norambuena",
+        "equipo": "Cobreloa",
+        "posicion": "Mediocampista Defensivo",
+        "edad": 27,
+        "velocidad": 66, "resistencia": 80, "fuerza": 76, "agilidad": 68,
+        "potencia": 72, "coordinacion": 74, "flexibilidad": 64, "reaccion": 72,
+    },
+    {
+        "nombre": "Ernesto Galleguillos",
+        "equipo": "Cobreloa",
+        "posicion": "Extremo Derecho",
+        "edad": 23,
+        "velocidad": 82, "resistencia": 72, "fuerza": 61, "agilidad": 82,
+        "potencia": 67, "coordinacion": 75, "flexibilidad": 72, "reaccion": 77,
+    },
+    {
+        "nombre": "Juan Pablo Gómez",
+        "equipo": "Cobreloa",
+        "posicion": "Segundo Delantero",
+        "edad": 24,
+        "velocidad": 78, "resistencia": 70, "fuerza": 68, "agilidad": 78,
+        "potencia": 72, "coordinacion": 76, "flexibilidad": 66, "reaccion": 76,
+    },
 
-    # ── COBRESAL ────────────────────────────────────────────────────────────────
+    # ── COBRESAL (11 players) ───────────────────────────────────────────────────
     {
         "nombre": "Cristóbal Campos",
         "equipo": "Cobresal",
@@ -365,8 +444,48 @@ JUGADORES_CHILE = [
         "velocidad": 83, "resistencia": 72, "fuerza": 61, "agilidad": 83,
         "potencia": 67, "coordinacion": 75, "flexibilidad": 73, "reaccion": 77,
     },
+    {
+        "nombre": "Rodrigo Alarcón",
+        "equipo": "Cobresal",
+        "posicion": "Defensa Central",
+        "edad": 27,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Juan Álvarez",
+        "equipo": "Cobresal",
+        "posicion": "Lateral Derecho",
+        "edad": 25,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Diego Soto",
+        "equipo": "Cobresal",
+        "posicion": "Mediocampista Central",
+        "edad": 26,
+        "velocidad": 68, "resistencia": 78, "fuerza": 70, "agilidad": 70,
+        "potencia": 66, "coordinacion": 78, "flexibilidad": 66, "reaccion": 72,
+    },
+    {
+        "nombre": "Marcos Baeza",
+        "equipo": "Cobresal",
+        "posicion": "Extremo Izquierdo",
+        "edad": 22,
+        "velocidad": 82, "resistencia": 72, "fuerza": 61, "agilidad": 82,
+        "potencia": 67, "coordinacion": 76, "flexibilidad": 72, "reaccion": 77,
+    },
+    {
+        "nombre": "Elías Fernández",
+        "equipo": "Cobresal",
+        "posicion": "Mediocampista Ofensivo",
+        "edad": 24,
+        "velocidad": 76, "resistencia": 74, "fuerza": 65, "agilidad": 80,
+        "potencia": 70, "coordinacion": 79, "flexibilidad": 71, "reaccion": 76,
+    },
 
-    # ── DEPORTES IQUIQUE ─────────────────────────────────────────────────────────
+    # ── DEPORTES IQUIQUE (11 players) ────────────────────────────────────────────
     {
         "nombre": "Sebastián Pérez",
         "equipo": "Iquique",
@@ -407,8 +526,56 @@ JUGADORES_CHILE = [
         "velocidad": 84, "resistencia": 73, "fuerza": 61, "agilidad": 83,
         "potencia": 67, "coordinacion": 76, "flexibilidad": 73, "reaccion": 79,
     },
+    {
+        "nombre": "Carlos Villanueva",
+        "equipo": "Iquique",
+        "posicion": "Defensa Central",
+        "edad": 28,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Pablo Villalobos",
+        "equipo": "Iquique",
+        "posicion": "Lateral Derecho",
+        "edad": 25,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Manuel Vilca",
+        "equipo": "Iquique",
+        "posicion": "Lateral Izquierdo",
+        "edad": 24,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Rodrigo Villar",
+        "equipo": "Iquique",
+        "posicion": "Mediocampista Defensivo",
+        "edad": 27,
+        "velocidad": 66, "resistencia": 80, "fuerza": 76, "agilidad": 68,
+        "potencia": 70, "coordinacion": 74, "flexibilidad": 64, "reaccion": 72,
+    },
+    {
+        "nombre": "Álvaro Torres",
+        "equipo": "Iquique",
+        "posicion": "Extremo Izquierdo",
+        "edad": 23,
+        "velocidad": 82, "resistencia": 72, "fuerza": 61, "agilidad": 82,
+        "potencia": 67, "coordinacion": 76, "flexibilidad": 72, "reaccion": 77,
+    },
+    {
+        "nombre": "Santiago Ormeño",
+        "equipo": "Iquique",
+        "posicion": "Mediocampista Central",
+        "edad": 26,
+        "velocidad": 68, "resistencia": 78, "fuerza": 70, "agilidad": 70,
+        "potencia": 66, "coordinacion": 78, "flexibilidad": 66, "reaccion": 72,
+    },
 
-    # ── HUACHIPATO ───────────────────────────────────────────────────────────────
+    # ── HUACHIPATO (11 players) ──────────────────────────────────────────────────
     {
         "nombre": "Diego Sánchez",
         "equipo": "Huachipato",
@@ -450,15 +617,55 @@ JUGADORES_CHILE = [
         "potencia": 70, "coordinacion": 80, "flexibilidad": 72, "reaccion": 76,
     },
     {
-        "nombre": "Álvaro Ramos",
+        "nombre": "Álvaro Ramos H",
         "equipo": "Huachipato",
         "posicion": "Delantero Centro",
         "edad": 25,
         "velocidad": 76, "resistencia": 70, "fuerza": 76, "agilidad": 74,
         "potencia": 78, "coordinacion": 72, "flexibilidad": 64, "reaccion": 76,
     },
+    {
+        "nombre": "Nicolás Peñailillo",
+        "equipo": "Huachipato",
+        "posicion": "Defensa Central",
+        "edad": 27,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Francisco Mancilla",
+        "equipo": "Huachipato",
+        "posicion": "Lateral Izquierdo",
+        "edad": 24,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Álvaro Bressan H",
+        "equipo": "Huachipato",
+        "posicion": "Mediocampista Central",
+        "edad": 30,
+        "velocidad": 66, "resistencia": 76, "fuerza": 70, "agilidad": 68,
+        "potencia": 66, "coordinacion": 78, "flexibilidad": 64, "reaccion": 72,
+    },
+    {
+        "nombre": "Jorge Ampuero H",
+        "equipo": "Huachipato",
+        "posicion": "Extremo Derecho",
+        "edad": 26,
+        "velocidad": 82, "resistencia": 73, "fuerza": 62, "agilidad": 82,
+        "potencia": 68, "coordinacion": 76, "flexibilidad": 72, "reaccion": 78,
+    },
+    {
+        "nombre": "Leonardo Méndez",
+        "equipo": "Huachipato",
+        "posicion": "Extremo Izquierdo",
+        "edad": 23,
+        "velocidad": 83, "resistencia": 73, "fuerza": 61, "agilidad": 83,
+        "potencia": 67, "coordinacion": 76, "flexibilidad": 73, "reaccion": 78,
+    },
 
-    # ── AUDAX ITALIANO ───────────────────────────────────────────────────────────
+    # ── AUDAX ITALIANO (11 players) ──────────────────────────────────────────────
     {
         "nombre": "Nicolás Peric",
         "equipo": "Audax Italiano",
@@ -484,7 +691,7 @@ JUGADORES_CHILE = [
         "potencia": 62, "coordinacion": 86, "flexibilidad": 64, "reaccion": 76,
     },
     {
-        "nombre": "Jorge Ampuero",
+        "nombre": "Jorge Ampuero A",
         "equipo": "Audax Italiano",
         "posicion": "Extremo Derecho",
         "edad": 27,
@@ -507,8 +714,48 @@ JUGADORES_CHILE = [
         "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
         "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
     },
+    {
+        "nombre": "Juan Carlos Espinoza",
+        "equipo": "Audax Italiano",
+        "posicion": "Defensa Central",
+        "edad": 29,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Franco Encinas",
+        "equipo": "Audax Italiano",
+        "posicion": "Lateral Izquierdo",
+        "edad": 25,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Sebastián Muñoz",
+        "equipo": "Audax Italiano",
+        "posicion": "Mediocampista Defensivo",
+        "edad": 27,
+        "velocidad": 66, "resistencia": 80, "fuerza": 76, "agilidad": 68,
+        "potencia": 70, "coordinacion": 74, "flexibilidad": 64, "reaccion": 72,
+    },
+    {
+        "nombre": "Christopher Toselli",
+        "equipo": "Audax Italiano",
+        "posicion": "Mediocampista Ofensivo",
+        "edad": 26,
+        "velocidad": 76, "resistencia": 74, "fuerza": 65, "agilidad": 80,
+        "potencia": 70, "coordinacion": 80, "flexibilidad": 72, "reaccion": 76,
+    },
+    {
+        "nombre": "Alexis Cáceres",
+        "equipo": "Audax Italiano",
+        "posicion": "Extremo Izquierdo",
+        "edad": 23,
+        "velocidad": 83, "resistencia": 73, "fuerza": 61, "agilidad": 83,
+        "potencia": 67, "coordinacion": 76, "flexibilidad": 73, "reaccion": 78,
+    },
 
-    # ── PALESTINO ────────────────────────────────────────────────────────────────
+    # ── PALESTINO (11 players) ───────────────────────────────────────────────────
     {
         "nombre": "Martín Ponce",
         "equipo": "Palestino",
@@ -518,7 +765,7 @@ JUGADORES_CHILE = [
         "potencia": 64, "coordinacion": 74, "flexibilidad": 70, "reaccion": 82,
     },
     {
-        "nombre": "Rodrigo Echeverría",
+        "nombre": "Rodrigo Echeverría P",
         "equipo": "Palestino",
         "posicion": "Lateral Izquierdo",
         "edad": 26,
@@ -526,7 +773,7 @@ JUGADORES_CHILE = [
         "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
     },
     {
-        "nombre": "Jorge Ampuero",
+        "nombre": "Jorge Ampuero P",
         "equipo": "Palestino",
         "posicion": "Mediocampista Ofensivo",
         "edad": 25,
@@ -542,7 +789,7 @@ JUGADORES_CHILE = [
         "potencia": 78, "coordinacion": 72, "flexibilidad": 64, "reaccion": 76,
     },
     {
-        "nombre": "Álvaro Ramos",
+        "nombre": "Álvaro Ramos P",
         "equipo": "Palestino",
         "posicion": "Extremo Izquierdo",
         "edad": 24,
@@ -550,15 +797,55 @@ JUGADORES_CHILE = [
         "potencia": 68, "coordinacion": 76, "flexibilidad": 72, "reaccion": 78,
     },
     {
-        "nombre": "Franco Lobos",
+        "nombre": "Franco Lobos P",
         "equipo": "Palestino",
         "posicion": "Mediocampista Defensivo",
         "edad": 27,
         "velocidad": 66, "resistencia": 80, "fuerza": 76, "agilidad": 68,
         "potencia": 70, "coordinacion": 74, "flexibilidad": 64, "reaccion": 72,
     },
+    {
+        "nombre": "Santiago Escobar P",
+        "equipo": "Palestino",
+        "posicion": "Defensa Central",
+        "edad": 26,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Rodrigo Núñez",
+        "equipo": "Palestino",
+        "posicion": "Defensa Central",
+        "edad": 28,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Raúl Osorio",
+        "equipo": "Palestino",
+        "posicion": "Lateral Derecho",
+        "edad": 25,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Hernán Galíndez",
+        "equipo": "Palestino",
+        "posicion": "Mediocampista Central",
+        "edad": 29,
+        "velocidad": 68, "resistencia": 80, "fuerza": 70, "agilidad": 70,
+        "potencia": 66, "coordinacion": 80, "flexibilidad": 66, "reaccion": 74,
+    },
+    {
+        "nombre": "Jaime Valdés P",
+        "equipo": "Palestino",
+        "posicion": "Extremo Derecho",
+        "edad": 24,
+        "velocidad": 83, "resistencia": 72, "fuerza": 61, "agilidad": 83,
+        "potencia": 67, "coordinacion": 76, "flexibilidad": 73, "reaccion": 77,
+    },
 
-    # ── O'HIGGINS ────────────────────────────────────────────────────────────────
+    # ── O'HIGGINS (11 players) ───────────────────────────────────────────────────
     {
         "nombre": "Juan Espinoza",
         "equipo": "O'Higgins",
@@ -600,15 +887,55 @@ JUGADORES_CHILE = [
         "potencia": 66, "coordinacion": 80, "flexibilidad": 66, "reaccion": 74,
     },
     {
-        "nombre": "Franco Lobos",
+        "nombre": "Franco Lobos O",
         "equipo": "O'Higgins",
         "posicion": "Extremo Derecho",
         "edad": 22,
         "velocidad": 83, "resistencia": 72, "fuerza": 61, "agilidad": 83,
         "potencia": 67, "coordinacion": 75, "flexibilidad": 73, "reaccion": 77,
     },
+    {
+        "nombre": "Marcos Orellana",
+        "equipo": "O'Higgins",
+        "posicion": "Defensa Central",
+        "edad": 27,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Diego Flores",
+        "equipo": "O'Higgins",
+        "posicion": "Lateral Izquierdo",
+        "edad": 25,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Rodrigo Echeverría O",
+        "equipo": "O'Higgins",
+        "posicion": "Mediocampista Defensivo",
+        "edad": 27,
+        "velocidad": 66, "resistencia": 80, "fuerza": 76, "agilidad": 68,
+        "potencia": 70, "coordinacion": 74, "flexibilidad": 64, "reaccion": 72,
+    },
+    {
+        "nombre": "Álvaro Ramos O",
+        "equipo": "O'Higgins",
+        "posicion": "Extremo Izquierdo",
+        "edad": 24,
+        "velocidad": 82, "resistencia": 72, "fuerza": 61, "agilidad": 82,
+        "potencia": 67, "coordinacion": 76, "flexibilidad": 72, "reaccion": 77,
+    },
+    {
+        "nombre": "Sebastián Castro O",
+        "equipo": "O'Higgins",
+        "posicion": "Mediocampista Ofensivo",
+        "edad": 23,
+        "velocidad": 76, "resistencia": 74, "fuerza": 65, "agilidad": 80,
+        "potencia": 70, "coordinacion": 80, "flexibilidad": 72, "reaccion": 76,
+    },
 
-    # ── EVERTON ──────────────────────────────────────────────────────────────────
+    # ── EVERTON (11 players) ─────────────────────────────────────────────────────
     {
         "nombre": "Rodrigo Riquelme",
         "equipo": "Everton",
@@ -657,8 +984,48 @@ JUGADORES_CHILE = [
         "velocidad": 78, "resistencia": 70, "fuerza": 68, "agilidad": 78,
         "potencia": 72, "coordinacion": 78, "flexibilidad": 68, "reaccion": 76,
     },
+    {
+        "nombre": "Roberto Gutiérrez",
+        "equipo": "Everton",
+        "posicion": "Defensa Central",
+        "edad": 26,
+        "velocidad": 62, "resistencia": 74, "fuerza": 78, "agilidad": 66,
+        "potencia": 72, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Marcos Navarrete",
+        "equipo": "Everton",
+        "posicion": "Lateral Derecho",
+        "edad": 24,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Rodrigo Pérez E",
+        "equipo": "Everton",
+        "posicion": "Lateral Izquierdo",
+        "edad": 25,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Hernán Torres",
+        "equipo": "Everton",
+        "posicion": "Mediocampista Central",
+        "edad": 27,
+        "velocidad": 68, "resistencia": 78, "fuerza": 70, "agilidad": 70,
+        "potencia": 66, "coordinacion": 78, "flexibilidad": 66, "reaccion": 72,
+    },
+    {
+        "nombre": "Diego Ampuero",
+        "equipo": "Everton",
+        "posicion": "Extremo Derecho",
+        "edad": 22,
+        "velocidad": 83, "resistencia": 72, "fuerza": 61, "agilidad": 83,
+        "potencia": 67, "coordinacion": 76, "flexibilidad": 73, "reaccion": 77,
+    },
 
-    # ── DEPORTES ANTOFAGASTA ─────────────────────────────────────────────────────
+    # ── DEPORTES ANTOFAGASTA (11 players) ────────────────────────────────────────
     {
         "nombre": "Rodrigo Saravia",
         "equipo": "Deportes Antofagasta",
@@ -706,6 +1073,46 @@ JUGADORES_CHILE = [
         "edad": 28,
         "velocidad": 62, "resistencia": 74, "fuerza": 76, "agilidad": 66,
         "potencia": 70, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Cristián Suárez",
+        "equipo": "Deportes Antofagasta",
+        "posicion": "Defensa Central",
+        "edad": 27,
+        "velocidad": 62, "resistencia": 74, "fuerza": 76, "agilidad": 66,
+        "potencia": 70, "coordinacion": 70, "flexibilidad": 60, "reaccion": 70,
+    },
+    {
+        "nombre": "Jorge Báez",
+        "equipo": "Deportes Antofagasta",
+        "posicion": "Lateral Izquierdo",
+        "edad": 25,
+        "velocidad": 76, "resistencia": 78, "fuerza": 66, "agilidad": 76,
+        "potencia": 70, "coordinacion": 72, "flexibilidad": 70, "reaccion": 74,
+    },
+    {
+        "nombre": "Vicente Pizarro A",
+        "equipo": "Deportes Antofagasta",
+        "posicion": "Mediocampista Defensivo",
+        "edad": 26,
+        "velocidad": 66, "resistencia": 80, "fuerza": 76, "agilidad": 68,
+        "potencia": 70, "coordinacion": 74, "flexibilidad": 64, "reaccion": 72,
+    },
+    {
+        "nombre": "Rodrigo Echeverría A",
+        "equipo": "Deportes Antofagasta",
+        "posicion": "Mediocampista Ofensivo",
+        "edad": 24,
+        "velocidad": 76, "resistencia": 74, "fuerza": 65, "agilidad": 80,
+        "potencia": 70, "coordinacion": 80, "flexibilidad": 72, "reaccion": 76,
+    },
+    {
+        "nombre": "Álvaro Ramos A",
+        "equipo": "Deportes Antofagasta",
+        "posicion": "Extremo Izquierdo",
+        "edad": 23,
+        "velocidad": 83, "resistencia": 72, "fuerza": 61, "agilidad": 83,
+        "potencia": 67, "coordinacion": 76, "flexibilidad": 73, "reaccion": 77,
     },
 ]
 

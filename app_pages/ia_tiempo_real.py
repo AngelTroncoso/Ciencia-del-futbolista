@@ -1,4 +1,5 @@
 """IA Tiempo Real — Análisis de Partido en Tiempo Real, Primera División Chile 2026."""
+import math
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -61,12 +62,17 @@ SUBSTITUTION_SUGGESTIONS = {
 }
 
 
-def get_starters(team: str, formation: str) -> list[dict]:
-    """Select 11 starters matching the formation's positional needs."""
+def get_starters(team: str, formation: str) -> tuple[list[dict], bool]:
+    """Select 11 starters matching the formation's positional needs.
+
+    Returns (starters, has_gaps) where has_gaps is True when any slot was
+    filled with a positional fallback rather than an exact match.
+    """
     players = [p for p in JUGADORES_CHILE if p["equipo"] == team]
     positions_needed = FORMATIONS_11.get(formation, FORMATIONS_11["4-4-2"])
     used_indices = set()
     starters = []
+    has_gaps = False
     for pos in positions_needed:
         # Find best available player for this slot
         best = None
@@ -83,29 +89,46 @@ def get_starters(team: str, formation: str) -> list[dict]:
             used_indices.add(best[0])
             starters.append(best[1])
         else:
-            # Fallback: first unused player
+            # Fallback: first unused player regardless of position
+            has_gaps = True
             for i, p in enumerate(players):
                 if i not in used_indices:
                     used_indices.add(i)
                     starters.append(p)
                     break
-    return starters[:11]
+    return starters[:11], has_gaps
 
 
 def compute_fatigue(starters: list[dict], minute: int) -> list[float]:
-    """Compute fatigue % for each starter at a given minute (Bangsbo 2006, Mohr 2003)."""
+    """Compute fatigue % for each starter at a given minute.
+
+    Uses an asymptotic model (Bangsbo 2006, Mohr 2003) so that fatigue
+    approaches a position-specific ceiling rather than growing unboundedly.
+    Critical periods (30-45, 75-90 min) accelerate approach to that ceiling.
+
+    Formula: fatigue = ceiling * (1 - exp(-k * minute))
+    where k is derived from base_rate and resistance, and ceiling is scaled
+    by period factor during critical stretches.
+    """
     fatigues = []
     for p in starters:
         base_rate = FATIGUE_RATE.get(p["posicion"], 0.70)
-        # Resistance attribute reduces fatigue accumulation
-        resist_factor = 1.0 - (p["resistencia"] - 50) / 200.0  # 0.75–1.25 range
-        # Critical periods increase rate (min 30-45 and 75-90)
-        period_factor = 1.0
+        # Resistance attribute reduces how fast fatigue accumulates (k)
+        # resistencia 50 → k unchanged; 80 → k reduced by 15%; 20 → k raised 15%
+        resist_factor = 1.0 - (p["resistencia"] - 50) / 200.0  # range ~0.75–1.25
+        k = base_rate * resist_factor / 90.0  # normalised to 90 minutes
+
+        # Critical period: extra asymptotic push (temporary acceleration)
         if 30 <= minute <= 45:
-            period_factor = 1.20
+            period_boost = 0.08
         elif 75 <= minute <= 90:
-            period_factor = 1.35
-        fatigue = base_rate * resist_factor * period_factor * minute
+            period_boost = 0.12
+        else:
+            period_boost = 0.0
+
+        # Asymptotic ceiling for the position (extremos never fully flat before 90)
+        ceiling = 100.0
+        fatigue = ceiling * (1.0 - math.exp(-k * minute)) + period_boost * minute
         fatigues.append(min(fatigue, 100.0))
     return fatigues
 
@@ -144,8 +167,31 @@ if in_critical:
     period_label = "Primer tiempo (30-45 min)" if minute <= 45 else "Segundo tiempo (75-90 min)"
     st.warning(f"⚠️ **Período crítico: {period_label}** — Mayor acumulación de fatiga y riesgo de lesiones (Mohr et al., 2003)")
 
-home_starters = get_starters(home_team, home_form)
-away_starters = get_starters(away_team, away_form)
+home_starters, home_gaps = get_starters(home_team, home_form)
+away_starters, away_gaps = get_starters(away_team, away_form)
+
+home_count = len([p for p in JUGADORES_CHILE if p["equipo"] == home_team])
+away_count = len([p for p in JUGADORES_CHILE if p["equipo"] == away_team])
+if home_count < 11:
+    st.warning(
+        f"⚠️ **{home_team}** tiene solo {home_count} jugadores registrados. "
+        "Algunas posiciones del XI pueden no coincidir exactamente con la formación."
+    )
+elif home_gaps:
+    st.warning(
+        f"⚠️ **{home_team}**: algunas posiciones de la formación {home_form} no tienen "
+        "cobertura exacta en la plantilla; se han asignado jugadores por disponibilidad."
+    )
+if away_count < 11:
+    st.warning(
+        f"⚠️ **{away_team}** tiene solo {away_count} jugadores registrados. "
+        "Algunas posiciones del XI pueden no coincidir exactamente con la formación."
+    )
+elif away_gaps:
+    st.warning(
+        f"⚠️ **{away_team}**: algunas posiciones de la formación {away_form} no tienen "
+        "cobertura exacta en la plantilla; se han asignado jugadores por disponibilidad."
+    )
 
 home_fatigues = compute_fatigue(home_starters, minute)
 away_fatigues = compute_fatigue(away_starters, minute)

@@ -74,6 +74,12 @@ st.markdown(
 team = st.selectbox("Seleccionar equipo", EQUIPOS_CHILE, key="carga_team")
 players = [p for p in JUGADORES_CHILE if p["equipo"] == team]
 
+if len(players) < 11:
+    st.warning(
+        f"⚠️ **{team}** tiene solo {len(players)} jugadores en la base de datos. "
+        "Los cálculos de carga y lesión se aplican al plantel disponible."
+    )
+
 # ── Squad table ───────────────────────────────────────────────────────────────
 st.markdown("---")
 st.subheader("📋 Plantel — Perfil Físico")
@@ -96,7 +102,7 @@ st.markdown(
     "ACWR = Carga aguda / Carga crónica. Zona segura: **0.8–1.3** (Gabbett, 2016)."
 )
 
-use_simulation = st.checkbox("Simular cargas automáticamente (basado en posición)", value=True)
+use_simulation = st.checkbox("Simular cargas automáticamente (basado en posición)", value=False)
 
 acwr_data = {}
 if use_simulation:

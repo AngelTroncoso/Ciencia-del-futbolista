@@ -118,7 +118,7 @@ def infer_formation(players: list[dict]) -> str:
     d, m, f = line_counts["Defensa"], line_counts["Mediocampista"], line_counts["Delantero"]
     # Match to common formation by ratio
     if d >= 5:
-        return "5-3-2" if f <= 2 else "5-3-2"
+        return "5-3-2" if f <= 2 else "5-4-1"
     if f >= 3 and m <= 3:
         return "3-4-3" if d <= 3 else "4-3-3"
     if m >= 5:
@@ -130,8 +130,12 @@ def infer_formation(players: list[dict]) -> str:
     return "4-4-2"
 
 
-def get_counter_score(own: str, rival: str) -> int:
-    return COUNTER_MATRIX.get((own, rival), 50)
+def get_counter_score(own: str, rival: str) -> tuple[int, bool]:
+    """Return (score, is_estimated). is_estimated=True when the pair is not in COUNTER_MATRIX."""
+    score = COUNTER_MATRIX.get((own, rival))
+    if score is None:
+        return 50, True
+    return score, False
 
 
 def draw_pitch_with_teams(own_form: str, rival_form: str,
@@ -219,6 +223,17 @@ with col_rival:
 own_players = get_team_players(own_team)
 rival_players = get_team_players(rival_team)
 
+if len(own_players) < 11:
+    st.warning(
+        f"⚠️ **{own_team}** tiene solo {len(own_players)} jugadores en la base de datos "
+        f"(se necesitan 11 para un XI completo). Algunas posiciones pueden quedar sin cobertura exacta."
+    )
+if len(rival_players) < 11:
+    st.warning(
+        f"⚠️ **{rival_team}** tiene solo {len(rival_players)} jugadores en la base de datos "
+        f"(se necesitan 11 para un XI completo). Algunas posiciones pueden quedar sin cobertura exacta."
+    )
+
 inferred_rival_form = infer_formation(rival_players)
 
 st.markdown("---")
@@ -245,7 +260,12 @@ with col_form_rival:
 st.markdown("---")
 st.subheader("⚡ Probabilidad de Contraataque")
 
-counter_score = get_counter_score(own_form, rival_form)
+counter_score, counter_estimated = get_counter_score(own_form, rival_form)
+if counter_estimated:
+    st.caption(
+        f"ℹ️ La combinación **{own_form} vs {rival_form}** no está en la tabla de referencia; "
+        "se muestra una estimación neutral (50%)."
+    )
 
 fig_gauge = go.Figure(go.Indicator(
     mode="gauge+number",

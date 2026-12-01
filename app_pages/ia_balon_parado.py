@@ -253,6 +253,12 @@ with col_piece:
 
 players = get_team_players(team)
 
+if len(players) < 11:
+    st.warning(
+        f"⚠️ **{team}** tiene solo {len(players)} jugadores en la base de datos. "
+        "Las asignaciones de zona se harán con los jugadores disponibles."
+    )
+
 if piece_type == "Penalti":
     st.markdown("---")
     st.subheader("🥅 Diagrama de Portería — Zonas de Probabilidad")
