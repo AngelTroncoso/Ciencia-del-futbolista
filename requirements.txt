@@ -9,3 +9,4 @@ folium
 plotly
 fpdf2
 kaleido
+numpy

@@ -20,6 +20,10 @@ page = st.navigation(
         st.Page("app_pages/datos_reales.py", title="Datos reales StatsBomb", icon=":material/database:"),
         st.Page("app_pages/mi_equipo.py", title="Mi Equipo", icon=":material/group_add:"),
         st.Page("app_pages/plan_mejora.py", title="Plan de Mejora", icon=":material/fitness_center:"),
+        st.Page("app_pages/ia_predictiva.py", title="IA Predictiva", icon=":material/smart_toy:"),
+        st.Page("app_pages/ia_tiempo_real.py", title="Partido en Vivo", icon=":material/timer:"),
+        st.Page("app_pages/ia_balon_parado.py", title="Balón Parado", icon=":material/sports:"),
+        st.Page("app_pages/ia_carga_trabajo.py", title="Carga & Lesiones", icon=":material/health_and_safety:"),
     ]
 )
 
