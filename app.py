@@ -24,6 +24,7 @@ page = st.navigation(
         st.Page("app_pages/ia_tiempo_real.py", title="Partido en Vivo", icon=":material/timer:"),
         st.Page("app_pages/ia_balon_parado.py", title="Balón Parado", icon=":material/sports:"),
         st.Page("app_pages/ia_carga_trabajo.py", title="Carga & Lesiones", icon=":material/health_and_safety:"),
+        st.Page("app_pages/entrenamiento_mental.py", title="Entrenamiento Mental", icon=":material/psychology:"),
     ]
 )
 
